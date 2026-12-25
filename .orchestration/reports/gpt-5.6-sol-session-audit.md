@@ -79,7 +79,7 @@ This is a lifecycle defect. A single conversational thread is acting as planner,
 
 Across Claude logs, 82 `sleep` or `orca orchestration check` tool calls appear in 19 artifacts. Those calls collectively carried about 7.67 million cache-read input tokens plus 81,686 cache-creation tokens. One orchestration artifact spent 1.71 million cache-read tokens across 16 polling calls.
 
-Representative evidence: `~/.claude/projects/-Users-sanchaymittal-github-munshi/9f6759ab-41f4-4356-a055-51a066585389.jsonl` alternates `orca orchestration check` and background `sleep 120` at lines 105, 108, 117, 119, 128, 130, 143, 145, and 155. Cache-read context grows from roughly 71K to 75K tokens while the model is merely waiting. The orchestration substrate should hold this wait outside inference and wake the model only on a relevant event or a human-visible checkpoint.
+Representative evidence: `~/.claude/projects/-Users-sanchaymittal-github-project-a/9f6759ab-41f4-4356-a055-51a066585389.jsonl` alternates `orca orchestration check` and background `sleep 120` at lines 105, 108, 117, 119, 128, 130, 143, 145, and 155. Cache-read context grows from roughly 71K to 75K tokens while the model is merely waiting. The orchestration substrate should hold this wait outside inference and wake the model only on a relevant event or a human-visible checkpoint.
 
 ## Representative failure modes
 
